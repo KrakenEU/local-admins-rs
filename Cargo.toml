@@ -1,0 +1,31 @@
+[package]
+name = "add_to_admins"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "via_netapi"
+path = "src/via_netapi.rs"
+
+[[bin]]
+name = "via_adsi"
+path = "src/via_adsi.rs"
+
+[[bin]]
+name = "via_samlib"
+path = "src/via_samlib.rs"
+
+[dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_NetworkManagement_NetManagement",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+    "Win32_System_SystemServices",
+    "Win32_Security_Authentication_Identity",
+    "Win32_Security",
+    "Win32_Foundation",
+    "Win32_Security_Authorization",
+    "Win32_System_Threading",
+] }
